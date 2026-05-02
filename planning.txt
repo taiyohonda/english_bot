@@ -60,3 +60,65 @@ English Bot 計画メモ
 - 使用モデルはOpenAI APIのgpt-5-nanoにする。
 - 英会話レベルの短文添削を低コストで処理する方針。
 - Discord bot tokenやLLM API keyはGitHubにpushしない。
+
+コーディング計画
+----------------
+1. Pythonプロジェクトの最小構成を作る。
+   - main.py: Discord bot本体
+   - requirements.txt: 依存ライブラリ
+   - .env.example: 必要な環境変数の見本
+   - .gitignore: .envや仮想環境をGit管理から除外
+   - README.md: 起動方法と設定手順
+2. Discord botの基本動作を作る。
+   - discord.pyを使う。
+   - bot起動時にログを出す。
+   - 指定チャンネル以外の投稿は無視する。
+   - bot自身や他botの投稿は無視する。
+3. OpenAI API呼び出しを追加する。
+   - openai Python SDKを使う。
+   - モデルはgpt-5-nanoを使う。
+   - 入力文から「添削後の英文」と「自然な表現」を生成する。
+   - 返信が長くなりすぎないようにプロンプトで制御する。
+4. コストと安全性のための制限を入れる。
+   - 1メッセージあたりの最大文字数を決める。
+   - 空メッセージや添付ファイルだけの投稿は無視する。
+   - APIエラー時は短いエラーメッセージを返す。
+   - tokenやkeyは.envから読み込み、GitHubにpushしない。
+5. ローカル確認を行う。
+   - 仮想環境を作成する。
+   - 依存ライブラリをインストールする。
+   - Discord Developer Portalでbotを作成し、tokenを.envに入れる。
+   - 対象チャンネルIDを.envに入れる。
+   - main.pyを起動し、Discord上で英文投稿に返信されるか確認する。
+
+想定ファイル構成
+----------------
+- main.py
+- requirements.txt
+- .env.example
+- .gitignore
+- README.md
+- planning.txt
+
+環境変数
+--------
+- DISCORD_BOT_TOKEN: Discord bot token
+- DISCORD_CHANNEL_ID: 添削対象にするDiscordチャンネルID
+- OPENAI_API_KEY: OpenAI API key
+- OPENAI_MODEL: gpt-5-nano
+
+返信フォーマット案
+------------------
+- 添削:
+  修正後の英文を1つ提示する。
+- 自然な表現:
+  より自然な言い方、または会話で使いやすい別案を1つ提示する。
+- メモ:
+  必要な場合だけ、短い理由を1行で添える。
+
+実装しないこと
+--------------
+- 英語判定はしない。
+- 複数チャンネル対応は最初はしない。
+- データベース保存は最初はしない。
+- 常時稼働用のデプロイは最初はしない。
